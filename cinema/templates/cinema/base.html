@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="{{ user_settings.language }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Онлайн-кинотеатр{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% if user_settings.theme == 'dark' %}
+    <link rel="stylesheet" href="{% static 'css/dark.css' %}">
+    {% endif %}
+</head>
+<body class="{{ user_settings.theme }}-theme">
+    <header>
+        <div class="container">
+            <h1>🎬 Онлайн-кинотеатр</h1>
+            <nav>
+                <a href="{% url 'index' %}">Главная</a>
+                <a href="{% url 'movies_by_genre' 'action' %}">Боевики</a>
+                <a href="{% url 'movies_by_genre' 'comedy' %}">Комедии</a>
+                <a href="{% url 'movies_by_genre' 'drama' %}">Драмы</a>
+                <a href="{% url 'movies_by_genre' 'fantasy' %}">Фантастика</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2024 Онлайн-кинотеатр. Все права защищены.</p>
+            <p>Последнее посещение: {{ user_settings.last_visited }}</p>
+        </div>
+    </footer>
+</body>
+</html>

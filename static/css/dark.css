@@ -1,0 +1,37 @@
+/* Дополнительные стили для темной темы */
+.dark-theme .settings-form select,
+.dark-theme .settings-form button {
+    background: #3d3d3d;
+    border-color: #555;
+}
+
+.dark-theme .settings-form select:focus {
+    border-color: #3498db;
+    outline: none;
+}
+
+.dark-theme .movie-card {
+    border: 1px solid #444;
+}
+
+.dark-theme .genre-card {
+    background: #2980b9;
+}
+
+.dark-theme .genre-card:hover {
+    background: #3498db;
+}
+
+.dark-theme .banner {
+    background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+}
+
+.dark-theme .form-group select {
+    background: #3d3d3d;
+    color: white;
+    border-color: #555;
+}
+
+.dark-theme .movie-card {
+    background: #2d2d2d;
+}

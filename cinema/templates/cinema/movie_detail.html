@@ -1,0 +1,24 @@
+{% extends 'cinema/base.html' %}
+{% load static %}
+
+{% block title %}{{ movie.title }} - Онлайн-кинотеатр{% endblock %}
+
+{% block content %}
+<div class="movie-detail">
+    <div class="movie-header">
+        <img src="{% static 'images/' %}{{ movie.image }}" alt="{{ movie.title }}" onerror="this.src='https://via.placeholder.com/400x500?text=No+Image'">
+        <div class="movie-info">
+            <h2>{{ movie.title }}</h2>
+            <p class="rating">⭐ Рейтинг: {{ movie.rating }}/10</p>
+            <p class="year">📅 Год: {{ movie.year }}</p>
+            <p class="genre">🎭 Жанр: {{ movie.genre }}</p>
+            <p class="description">{{ movie.description }}</p>
+            <button class="btn watch-btn">🎬 Смотреть фильм</button>
+        </div>
+    </div>
+    
+    <div class="back-link">
+        <a href="{% url 'movies_by_genre' current_genre %}" class="btn">← Назад к списку фильмов</a>
+    </div>
+</div>
+{% endblock %}

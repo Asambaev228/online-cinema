@@ -1,0 +1,31 @@
+{% extends 'cinema/base.html' %}
+{% load static %}
+
+{% block title %}Фильмы - Онлайн-кинотеатр{% endblock %}
+
+{% block content %}
+<h2>Фильмы: 
+    {% if current_genre == 'action' %}Боевики
+    {% elif current_genre == 'comedy' %}Комедии
+    {% elif current_genre == 'drama' %}Драмы
+    {% elif current_genre == 'fantasy' %}Фантастика
+    {% endif %}
+</h2>
+
+<div class="movies-grid">
+    {% for movie in movies %}
+    <div class="movie-card">
+        <img src="{% static 'images/' %}{{ movie.image }}" alt="{{ movie.title }}" onerror="this.src='https://via.placeholder.com/300x200?text=No+Image'">
+        <div class="movie-info">
+            <h4>{{ movie.title }}</h4>
+            <p class="description">{{ movie.description }}</p>
+            <p class="rating">⭐ {{ movie.rating }}</p>
+            <p class="year">{{ movie.year }}</p>
+            <a href="{% url 'movie_detail' movie.id %}" class="btn">Смотреть</a>
+        </div>
+    </div>
+    {% empty %}
+    <p>Фильмы данного жанра скоро появятся!</p>
+    {% endfor %}
+</div>
+{% endblock %}

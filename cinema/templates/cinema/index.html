@@ -1,0 +1,86 @@
+{% extends 'cinema/base.html' %}
+{% load static %}
+
+{% block title %}Главная - Онлайн-кинотеатр{% endblock %}
+
+{% block content %}
+<div class="banner">
+    <h2>Добро пожаловать в онлайн-кинотеатр!</h2>
+    <p>Смотрите лучшие фильмы в отличном качестве</p>
+</div>
+
+<section class="user-settings">
+    <h3>Персональные настройки</h3>
+    <form method="post" class="settings-form">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>Тема:</label>
+            <select name="theme">
+                <option value="light" {% if user_settings.theme == 'light' %}selected{% endif %}>Светлая</option>
+                <option value="dark" {% if user_settings.theme == 'dark' %}selected{% endif %}>Темная</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label>Язык:</label>
+            <select name="language">
+                <option value="ru" {% if user_settings.language == 'ru' %}selected{% endif %}>Русский</option>
+                <option value="en" {% if user_settings.language == 'en' %}selected{% endif %}>English</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label>Любимый жанр:</label>
+            <select name="favorite_genre">
+                <option value="action" {% if user_settings.favorite_genre == 'action' %}selected{% endif %}>Боевик</option>
+                <option value="comedy" {% if user_settings.favorite_genre == 'comedy' %}selected{% endif %}>Комедия</option>
+                <option value="drama" {% if user_settings.favorite_genre == 'drama' %}selected{% endif %}>Драма</option>
+                <option value="fantasy" {% if user_settings.favorite_genre == 'fantasy' %}selected{% endif %}>Фантастика</option>
+            </select>
+        </div>
+        
+        <button type="submit" class="btn">Сохранить настройки</button>
+    </form>
+</section>
+
+<section class="recommended">
+    <h3>Рекомендуем посмотреть</h3>
+    <div class="movies-grid">
+        {% for movie in recommended_movies %}
+        <div class="movie-card">
+            <img src="{% static 'images/' %}{{ movie.image }}" alt="{{ movie.title }}" onerror="this.src='https://via.placeholder.com/300x200?text=No+Image'">
+            <div class="movie-info">
+                <h4>{{ movie.title }}</h4>
+                <p class="rating">⭐ {{ movie.rating }}</p>
+                <p class="year">{{ movie.year }}</p>
+                <a href="{% url 'movie_detail' movie.id %}" class="btn">Смотреть</a>
+            </div>
+        </div>
+        {% empty %}
+        <p>Выберите любимый жанр в настройках для получения рекомендаций!</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="genres">
+    <h3>Жанры</h3>
+    <div class="genres-grid">
+        <a href="{% url 'movies_by_genre' 'action' %}" class="genre-card">
+            <h4>Боевики</h4>
+            <p>Смотреть все</p>
+        </a>
+        <a href="{% url 'movies_by_genre' 'comedy' %}" class="genre-card">
+            <h4>Комедии</h4>
+            <p>Смотреть все</p>
+        </a>
+        <a href="{% url 'movies_by_genre' 'drama' %}" class="genre-card">
+            <h4>Драмы</h4>
+            <p>Смотреть все</p>
+        </a>
+        <a href="{% url 'movies_by_genre' 'fantasy' %}" class="genre-card">
+            <h4>Фантастика</h4>
+            <p>Смотреть все</p>
+        </a>
+    </div>
+</section>
+{% endblock %}
